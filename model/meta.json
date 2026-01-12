@@ -1,0 +1,60 @@
+{
+  "model_name": "RuiFu XDV SurrogateNet (RF-XDVNet v2)",
+  "features_external": [
+    "P (bar)",
+    "T(C)"
+  ],
+  "features_internal": [
+    "P (bar)",
+    "T(C)",
+    "logP",
+    "lowP_flag(P<=0.01)"
+  ],
+  "targets": [
+    "x",
+    "D (g/ml)",
+    "V(cSt)"
+  ],
+  "y_transform": "x->logit(clip), D->log, V->log; then StandardScaler",
+  "split": {
+    "type": "GroupShuffleSplit",
+    "group": "T(C)",
+    "test_size": 0.2,
+    "val_size": 0.2
+  },
+  "cfg": {
+    "test_size": 0.2,
+    "val_size": 0.2,
+    "in_dim": 4,
+    "hidden": 160,
+    "dropout": 0.05,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 5000,
+    "patience": 350,
+    "grad_clip": 1.0,
+    "nn_dist_threshold": 0.8,
+    "clip_quantile_lo": 0.01,
+    "clip_quantile_hi": 0.99,
+    "enable_quantile_clip": true
+  },
+  "quantile_clip": {
+    "enabled": true,
+    "lo": 0.01,
+    "hi": 0.99,
+    "D_range": [
+      0.7891353720348003,
+      1.3394014587363279
+    ],
+    "V_range": [
+      0.007492346310850171,
+      267.8399002095918
+    ]
+  },
+  "validity": {
+    "nn_dist_threshold": 0.8
+  },
+  "EPS": 1e-06,
+  "EPS_P": 1e-12
+}

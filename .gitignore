@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Large binary files (Optional: keep if you want to share them)
+# bin/*.exe
+# model/*.onnx
+# model/*.data
+# model/*.npy
